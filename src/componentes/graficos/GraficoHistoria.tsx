@@ -30,6 +30,7 @@ export function GraficoHistoria({ vista, className }: Props) {
       const pxPorTrimestre = (ancho - margenIzquierdo - margenDerecho) / (dominioX[1] - dominioX[0]);
       const tapa = 6 / pxPorTrimestre;
 
+      const ultimo = registrado.at(-1);
       const segundos = ejes.filter((d) => d.periodo.endsWith('T2'));
       const primeros = ejes.filter((d) => d.periodo.endsWith('T1'));
 
@@ -78,6 +79,17 @@ export function GraficoHistoria({ vista, className }: Props) {
           ),
           Plot.frame({ anchor: 'left', stroke: COLOR.carbon, strokeWidth: 1 }),
           Plot.frame({ anchor: 'bottom', stroke: COLOR.carbon, strokeWidth: 1 }),
+          // Punteada del último registrado al pronóstico: el pronóstico parte de lo registrado, no de la línea violeta.
+          Plot.link([0], {
+            x1: () => ultimo?.i ?? iProximo,
+            y1: () => ultimo?.valor ?? pronostico,
+            x2: () => iProximo,
+            y2: () => pronostico,
+            stroke: COLOR.gris,
+            strokeWidth: 1.6,
+            strokeDasharray: '2,4',
+            strokeLinecap: 'round',
+          }),
           Plot.line(registrado, { x: 'i', y: 'valor', stroke: COLOR.carbon, strokeWidth: 1.8 }),
           Plot.dot(registrado, { x: 'i', y: 'valor', r: movil ? 1.8 : 2.4, fill: COLOR.carbon }),
           Plot.line(pronosticoPrueba, { x: 'i', y: 'valor', stroke: COLOR.violeta, strokeWidth: 2.2 }),

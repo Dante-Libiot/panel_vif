@@ -84,14 +84,16 @@ for (const slug of ['quilicura', 'alto-hospicio', 'zapallar', 'quilpue']) {
     const diferencia = redondo(p.pronostico) - redondo(p.mismo_trimestre_ano_anterior);
     await expect(cifra(page, 'diferencia')).toHaveText(signo(diferencia));
     if (p.alerta) {
-      await expect(page.getByText('aumento alto para su tamaño')).toBeVisible();
+      await expect(page.getByText(`aumento alto frente a ${ano - 1} ${p.periodo.slice(5)}, para su tamaño`)).toBeVisible();
       await expect(page.getByRole('link', { name: 'qué significa' })).toHaveAttribute('href', '/como-funciona');
       await expect(cifra(page, 'diferencia')).toHaveCSS('color', 'rgb(164, 82, 15)');
     } else {
       await expect(page.getByText(`diferencia frente a ${ano - 1} ${p.periodo.slice(5)}`)).toBeVisible();
       await expect(cifra(page, 'diferencia')).toHaveCSS('color', 'rgb(111, 58, 141)');
     }
-    await expect(page.getByText(`El último punto es el pronóstico de ${periodo} con su rango.`)).toBeVisible();
+    await expect(
+      page.getByText(`El último punto es el pronóstico de ${periodo} con su rango, calculado con lo registrado hasta 2025 T4.`),
+    ).toBeVisible();
 
     // Las mujeres de la comuna: torta de edades, tamaño con sus cortes y error 2025.
     const mujeres = page.locator('section[aria-labelledby="titulo-mujeres"]');

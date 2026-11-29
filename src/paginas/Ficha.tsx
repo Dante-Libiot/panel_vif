@@ -103,7 +103,8 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
             </b>
             {v.alerta ? (
               <span>
-                aumento alto para su tamaño, <Link to="/como-funciona">qué significa</Link>
+                aumento alto frente a {v.periodoMismoTrimestre}, para su tamaño,{' '}
+                <Link to="/como-funciona">qué significa</Link>
               </span>
             ) : (
               <span>diferencia frente a {v.periodoMismoTrimestre}</span>
@@ -122,7 +123,9 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
         <Suspense fallback={<div className={`${css.figura} ${css.esqueletoGrafico}`} />}>
           <GraficoHistoria vista={v} className={css.figura} />
         </Suspense>
-        <p className={css.nota}>El último punto es el pronóstico de {v.periodo} con su rango.</p>
+        <p className={css.nota}>
+          El último punto es el pronóstico de {v.periodo} con su rango, calculado con lo registrado hasta {v.datosHasta}.
+        </p>
         <details className={css.tabla}>
           <summary>Ver como tabla</summary>
           <TablaHistoria vista={v} />
