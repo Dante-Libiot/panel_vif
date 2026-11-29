@@ -27,3 +27,11 @@
   .contenidoCorto { padding: 26px 0 34px; }
   .titulo { font-size: 32px; }
 }
+
+@media print {
+  .portada { background: none; color: var(--carbon); border-bottom: 1px solid var(--carbon); }
+  .barra { padding-top: 0; }
+  .nav { display: none; }
+  .marca img { filter: brightness(0); }
+  .contenido { padding: 10px 0 0; }
+}

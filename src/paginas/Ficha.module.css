@@ -1,0 +1,90 @@
+/* Ficha de comuna: mockups/v5/ficha_quilicura.html y ficha_alto_hospicio.html (estilo.css). */
+
+/* Portada */
+.contenido { max-width: 700px; }
+.nombre { font-size: 76px; line-height: 1; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; margin-top: 6px; }
+.pronostico { display: flex; align-items: flex-end; gap: 18px; margin-top: 14px; }
+.pronostico b { font-size: 120px; font-weight: 800; line-height: 0.82; letter-spacing: -3px; }
+.pronostico p { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.45; padding-bottom: 2px; }
+.pronostico span { font-weight: 500; opacity: 0.85; }
+.serie { position: absolute; right: 40px; top: 70px; width: 500px; color: var(--blanco); }
+.piePortada { display: flex; gap: 56px; position: relative; padding-bottom: 34px; }
+.piePortada p:first-child { font-size: 11.5px; }
+.piePortada p + p { font-size: 16px; font-weight: 500; }
+
+/* Cuerpo */
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.cifras b { display: block; font-size: 44px; font-weight: 700; color: var(--violeta); line-height: 1.05; }
+.cifras b.alto { color: var(--naranja-texto); }
+.cifras span { display: block; font-size: 15px; color: var(--gris); margin-top: 6px; }
+.cifras span a { color: var(--naranja-texto); }
+
+.leyenda { display: flex; justify-content: center; gap: 28px; font-size: 14px; margin-bottom: 6px; }
+.leyenda span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; background: var(--c); }
+.figura { width: 100%; }
+.figura svg { width: 100%; height: auto; }
+.nota { text-align: center; font-size: 13px; color: var(--gris); margin-top: 8px; }
+
+.tabla { margin-top: 4px; text-align: center; }
+.tabla summary {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--violeta); text-decoration: underline;
+}
+.tabla summary::-webkit-details-marker { display: none; }
+.tabla table { margin: 8px auto 0; border-collapse: collapse; font-size: 15px; text-align: right; }
+.tabla caption { font-size: 13px; color: var(--gris); padding-bottom: 8px; text-align: center; }
+.tabla th, .tabla td { padding: 6px 18px; border-bottom: 1px solid var(--gris-claro); }
+.tabla thead th { color: var(--violeta); font-weight: 700; }
+.tabla tbody th { text-align: left; font-weight: 500; }
+
+.acciones { display: flex; gap: 14px; flex-wrap: wrap; }
+.boton {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 22px;
+  font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 0;
+}
+.primario { background: var(--violeta); color: var(--blanco); }
+.secundario { border: 2px solid var(--violeta); color: var(--violeta); background: transparent; }
+
+/* Estados */
+.esqueleto { display: inline-block; height: 0.8em; background: var(--gris-claro); vertical-align: middle; }
+.esqueletoGrafico { height: 350px; background: var(--gris-claro); }
+.esperaSerie { aspect-ratio: 6.2 / 3.3; }
+.mensaje { font-size: 32px; line-height: 1.1; font-weight: 800; text-transform: uppercase; margin-top: 6px; max-width: 640px; }
+.mensajeDetalle { margin-top: 12px; }
+.reintentar { margin-top: 22px; background: var(--blanco); color: var(--violeta); }
+
+.soloImpresion { display: none; }
+
+@media (max-width: 640px) {
+  .contenido { max-width: none; }
+  .nombre { font-size: 40px; }
+  .pronostico { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pronostico b { font-size: 88px; }
+  .pronostico p { font-size: 12px; }
+  .serie { position: static; width: 100%; margin: 4px 0 18px; }
+  .piePortada { gap: 26px; flex-wrap: wrap; }
+  .cifras { gap: 10px; }
+  .cifras b { font-size: 32px; }
+  .cifras span { font-size: 13px; }
+  .leyenda { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .esqueletoGrafico { height: 262px; }
+  .tabla table { font-size: 14px; }
+  .tabla th, .tabla td { padding: 6px 10px; }
+}
+
+/* Impresión: una hoja A4 vertical, portada en blanco y negro (03_diseno.md §8). */
+@media print {
+  .contenido { padding: 0 0 10px; max-width: 58%; }
+  .nombre { font-size: 40px; }
+  .pronostico b { font-size: 72px; }
+  .pronostico p { font-size: 10px; }
+  .serie { color: var(--carbon); top: 50px; right: 0; width: 40%; }
+  .piePortada { padding-bottom: 12px; gap: 40px; }
+  .piePortada p + p { font-size: 13px; }
+  .cifras b { font-size: 30px; }
+  .cifras span { font-size: 12px; }
+  .leyenda { font-size: 11px; }
+  .nota { font-size: 11px; }
+  .tabla, .acciones { display: none; }
+  .soloImpresion { display: block; font-size: 11px; color: var(--carbon); padding-top: 18px; }
+}
