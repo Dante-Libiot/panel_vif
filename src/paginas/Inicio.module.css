@@ -1,0 +1,52 @@
+/* Inicio: mockups/v5/inicio.html (estilo.css). */
+.contenido { padding-bottom: 30px; }
+.ejemplos { font-size: 15px; display: flex; flex-wrap: wrap; column-gap: 18px; }
+.ejemplos a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+
+.piePortada { display: flex; gap: 56px; position: relative; padding-bottom: 34px; }
+.piePortada p:first-child { font-size: 11.5px; }
+.piePortada b { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; }
+.piePortada p + b + p { font-size: 16px; font-weight: 500; }
+
+.nota { font-size: 15px; color: var(--gris); margin: -14px 0 22px; }
+
+.listaAlertas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
+.listaAlertas a, .filaEsqueleto {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--gris-claro); text-decoration: none;
+}
+.listaAlertas a small { display: block; color: var(--gris); font-size: 14px; }
+.listaAlertas a b { color: var(--naranja-texto); white-space: nowrap; }
+.filaEsqueleto { height: 69px; align-items: center; }
+
+.dosCol { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.dosCol .nota { margin-top: 0; }
+.figura { width: 100%; }
+.figura svg { width: 100%; height: auto; }
+.esperaBarras { aspect-ratio: 7.2 / 2.6; }
+
+.tabla { text-align: center; }
+.tabla summary {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--violeta); text-decoration: underline;
+}
+.tabla summary::-webkit-details-marker { display: none; }
+.tabla table { margin: 8px auto 0; border-collapse: collapse; font-size: 15px; }
+.tabla caption { font-size: 13px; color: var(--gris); padding-bottom: 8px; }
+.tabla th, .tabla td { padding: 6px 14px; border-bottom: 1px solid var(--gris-claro); text-align: right; }
+.tabla thead th { color: var(--violeta); font-weight: 700; }
+.tabla tbody th { text-align: left; font-weight: 500; }
+
+.esqueleto { display: inline-block; width: 3.2em; height: 0.8em; background: var(--gris-claro); vertical-align: middle; }
+.boton {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 22px; margin-top: 16px;
+  border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .contenido { padding-bottom: 10px; }
+  .piePortada { gap: 26px; flex-wrap: wrap; }
+  .listaAlertas { grid-template-columns: 1fr; }
+  .dosCol { grid-template-columns: 1fr; gap: 28px; }
+  .esperaBarras { aspect-ratio: 4.8 / 3.4; }
+}
