@@ -96,6 +96,8 @@ test('cifras del inicio iguales a resumen.json y comunas.json', async ({ page })
 
   // Lista: misma cantidad, ordenada de mayor a menor aumento, con el aumento que muestra la ficha.
   await expect(page.getByRole('heading', { name: `Comunas con aumento alto esperado en ${periodo}` })).toBeVisible();
+  // 02_datos_y_modelo.md §3.2: etiqueta con el último trimestre de datos.
+  await expect(page.locator('[data-cifra="nota-alertas"]')).toContainText('Pronóstico con datos hasta 2025 T4.');
   const filas = page.locator('main ul li a');
   await expect(filas).toHaveCount(conAlerta.length);
   const esperadas = conAlerta

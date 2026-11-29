@@ -59,6 +59,8 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
                 <span data-cifra="rango">
                   entre {entero(v.bajo)} y {entero(v.alto)}
                 </span>
+                <br />
+                <span data-cifra="datos-hasta">pronóstico con datos hasta {v.datosHasta}</span>
               </p>
             </div>
           </div>

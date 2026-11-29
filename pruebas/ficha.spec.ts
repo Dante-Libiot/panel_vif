@@ -69,6 +69,8 @@ for (const slug of ['quilicura', 'alto-hospicio', 'zapallar', 'quilpue']) {
     const bajo = Math.max(p.pronostico - p.error_tipico_grupo, 0);
     await expect(cifra(page, 'rango')).toHaveText(`entre ${entero(bajo)} y ${entero(p.pronostico + p.error_tipico_grupo)}`);
     await expect(page.getByText(`esperadas para ${periodo}`)).toBeVisible();
+    // 02_datos_y_modelo.md §3.2: el pronóstico lleva la etiqueta con el último trimestre de datos.
+    await expect(cifra(page, 'datos-hasta')).toHaveText('pronóstico con datos hasta 2025 T4');
     await expect(cifra(page, 'region')).toHaveText(comuna.region);
     await expect(cifra(page, 'poblacion')).toHaveText(`${entero(comuna.poblacion_femenina_2026)} en ${ano}`);
     await expect(cifra(page, 'tamano')).toHaveText(resumen.grupos.find((g) => g.id === comuna.grupo)?.nombre ?? '?');

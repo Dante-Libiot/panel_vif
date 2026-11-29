@@ -9,6 +9,7 @@ export type Alerta = { comuna: ComunaIndice; aumento: number };
 
 export type VistaInicio = {
   periodo: string;
+  datosHasta: string;
   anoAnterior: number;
   totalPais: number;
   comunasConAlerta: number;
@@ -38,6 +39,7 @@ export function armarInicio(comunas: readonly ComunaIndice[], resumen: Resumen):
     .sort((a, b) => b.aumento - a.aumento || a.comuna.nombre.localeCompare(b.comuna.nombre, 'es'));
   return {
     periodo: periodo(resumen.trimestre_pronostico),
+    datosHasta: periodo(resumen.datos_hasta),
     anoAnterior: anoDe(resumen.trimestre_pronostico) - 1,
     totalPais: resumen.total_pronosticado_2026T1,
     comunasConAlerta: resumen.comunas_con_alerta_2026T1,

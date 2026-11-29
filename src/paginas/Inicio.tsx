@@ -80,7 +80,10 @@ export function Inicio() {
         <>
           <section className="seccion">
             <h2>Comunas con aumento alto esperado en {v ? v.periodo : '2026 T1'}</h2>
-            <p className={css.nota}>Aumento frente al mismo trimestre de {v ? v.anoAnterior : '2025'}.</p>
+            <p className={css.nota} data-cifra="nota-alertas">
+              Pronóstico con datos hasta {v ? v.datosHasta : '2025 T4'}. Aumento frente al mismo trimestre de{' '}
+              {v ? v.anoAnterior : '2025'}.
+            </p>
             <ul className={css.listaAlertas}>
               {v
                 ? v.alertas.map(({ comuna, aumento }) => (
