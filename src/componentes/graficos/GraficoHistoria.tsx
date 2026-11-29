@@ -31,6 +31,8 @@ export function GraficoHistoria({ vista, className }: Props) {
       const tapa = 6 / pxPorTrimestre;
 
       const ultimo = registrado.at(-1);
+      // El aumento de la alerta se mide contra el mismo trimestre del año anterior (02 §3.4).
+      const mismo = registrado.find((d) => d.periodo === vista.periodoMismoTrimestre);
       const segundos = ejes.filter((d) => d.periodo.endsWith('T2'));
       const primeros = ejes.filter((d) => d.periodo.endsWith('T1'));
 
@@ -90,8 +92,26 @@ export function GraficoHistoria({ vista, className }: Props) {
             strokeDasharray: '2,4',
             strokeLinecap: 'round',
           }),
+          // Naranja: une el pronóstico con el trimestre contra el que se mide el aumento.
+          ...(mismo
+            ? [
+                Plot.link([0], {
+                  x1: () => mismo.i,
+                  y1: () => mismo.valor,
+                  x2: () => iProximo,
+                  y2: () => pronostico,
+                  stroke: COLOR.naranja,
+                  strokeWidth: 2,
+                  strokeDasharray: '6,4',
+                  strokeLinecap: 'round',
+                }),
+              ]
+            : []),
           Plot.line(registrado, { x: 'i', y: 'valor', stroke: COLOR.carbon, strokeWidth: 1.8 }),
           Plot.dot(registrado, { x: 'i', y: 'valor', r: movil ? 1.8 : 2.4, fill: COLOR.carbon }),
+          ...(mismo
+            ? [Plot.dot([mismo], { x: 'i', y: 'valor', r: movil ? 5 : 6.5, fill: 'none', stroke: COLOR.naranja, strokeWidth: 2 })]
+            : []),
           Plot.line(pronosticoPrueba, { x: 'i', y: 'valor', stroke: COLOR.violeta, strokeWidth: 2.2 }),
           Plot.dot(pronosticoPrueba, { x: 'i', y: 'valor', r: movil ? 2.2 : 3, fill: COLOR.violeta }),
           Plot.ruleX([0], { x: () => iProximo, y1: () => bajo, y2: () => alto, stroke: COLOR.violeta, strokeWidth: 2.4 }),
@@ -114,7 +134,7 @@ export function GraficoHistoria({ vista, className }: Props) {
     <Grafico
       className={className}
       dibujar={dibujar}
-      etiqueta={`Registros de ${vista.nombre} por trimestre desde 2020, pronóstico de ${vista.anoPrueba} hecho sin conocer ese año y pronóstico de ${vista.periodo} con su rango`}
+      etiqueta={`Registros de ${vista.nombre} por trimestre desde 2020, pronóstico de ${vista.anoPrueba} hecho sin conocer ese año y pronóstico de ${vista.periodo} con su rango, unido con ${vista.periodoMismoTrimestre} para compararlos`}
     />
   );
 }

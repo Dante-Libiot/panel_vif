@@ -19,7 +19,7 @@
 .cifras span { display: block; font-size: 15px; color: var(--gris); margin-top: 6px; }
 .cifras span a { color: var(--naranja-texto); }
 
-.leyenda { display: flex; justify-content: center; gap: 28px; font-size: 14px; margin-bottom: 6px; }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 14px; margin-bottom: 6px; }
 .leyenda span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; background: var(--c); }
 .figura { width: 100%; }
 .figura svg { width: 100%; height: auto; }

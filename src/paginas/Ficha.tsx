@@ -119,12 +119,14 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
           <span style={{ '--c': 'var(--carbon)' } as CSSProperties}>Registrado</span>
           <span style={{ '--c': 'var(--violeta)' } as CSSProperties}>Pronóstico hecho sin conocer {v.anoPrueba}</span>
           <span style={{ '--c': 'var(--banda-t2)' } as CSSProperties}>Segundo trimestre</span>
+          <span style={{ '--c': 'var(--naranja)' } as CSSProperties}>Comparación con {v.periodoMismoTrimestre}</span>
         </div>
         <Suspense fallback={<div className={`${css.figura} ${css.esqueletoGrafico}`} />}>
           <GraficoHistoria vista={v} className={css.figura} />
         </Suspense>
         <p className={css.nota}>
           El último punto es el pronóstico de {v.periodo} con su rango, calculado con lo registrado hasta {v.datosHasta}.
+          La línea naranja lo une con {v.periodoMismoTrimestre}, el trimestre contra el que se mide el aumento.
         </p>
         <details className={css.tabla}>
           <summary>Ver como tabla</summary>

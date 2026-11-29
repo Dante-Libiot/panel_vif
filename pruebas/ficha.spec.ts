@@ -94,6 +94,11 @@ for (const slug of ['quilicura', 'alto-hospicio', 'zapallar', 'quilpue']) {
     await expect(
       page.getByText(`El último punto es el pronóstico de ${periodo} con su rango, calculado con lo registrado hasta 2025 T4.`),
     ).toBeVisible();
+    // La línea naranja une el pronóstico con el mismo trimestre del año anterior.
+    const mismoPeriodo = `${ano - 1} ${periodo.slice(5)}`;
+    await expect(page.getByText(`Comparación con ${mismoPeriodo}`)).toBeVisible();
+    await expect(page.getByText(`La línea naranja lo une con ${mismoPeriodo}, el trimestre contra el que se mide el aumento.`)).toBeVisible();
+    await expect(page.locator('[role="img"] svg [stroke="#E9822B"]').first()).toBeAttached();
 
     // Las mujeres de la comuna: torta de edades, tamaño con sus cortes y error 2025.
     const mujeres = page.locator('section[aria-labelledby="titulo-mujeres"]');
