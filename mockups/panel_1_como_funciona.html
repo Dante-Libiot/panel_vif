@@ -1,0 +1,20 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><title>Cómo funciona</title>
+<link rel="stylesheet" href="panel.css"></head><body><div class="nota-mockup">Mockup con datos reales de la prueba oficial: el panel visto a fines de 2025 T3, pronosticando 2025 T4. La versión final muestra 2026 T1.</div><header class="sitio"><div class="contenedor">
+  <img src="figuras/logo.svg" alt=""><a class="marca" href="#">Pronóstico comunal de VIF</a>
+  <nav><a href="#">Buscar comuna</a><a href="#" class=activo>Cómo funciona</a></nav>
+</div></header><main class="contenedor">
+  <section style="margin-top:56px"><h1>Cómo funciona</h1></section>
+  <section style="margin-top:32px"><h2>Qué pronostica</h2><p>Cuántas mujeres van a quedar registradas como víctimas de VIF en cada comuna durante el trimestre siguiente, para que la municipalidad planifique atención y presupuesto con ese número.</p></section>
+  <section><h2>De dónde salen los datos</h2><p>Registros del CEAD por comuna y trimestre entre 2019 y 2025, y proyecciones de población femenina por edad del INE. Son 346 comunas y 28 trimestres.</p></section>
+  <section><h2>Qué mira el modelo</h2><p>Lo registrado el trimestre anterior, lo registrado el mismo trimestre del año anterior, la población femenina, cómo se reparte por edad y qué trimestre del año es. Nada más.</p></section>
+  <section style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div><h2>Cómo lo probamos</h2><p>Siempre se entrena con años anteriores y se prueba con el siguiente. 2025 se guardó y se usó una sola vez al final.</p>
+      <table style="margin-top:20px;max-width:420px"><tr><th>Año evaluado</th><th class=n>Error medio</th></tr>
+      <tr><td>2022</td><td class=n>10,32</td></tr><tr><td>2023</td><td class=n>9,23</td></tr><tr><td>2024</td><td class=n>9,54</td></tr><tr><td>2025</td><td class=n>8,64</td></tr></table></div>
+    <div style="padding-top:44px"><div class="linea"><span></span><span class="anio">2020</span><span class="anio">2021</span><span class="anio">2022</span><span class="anio">2023</span><span class="anio">2024</span><span class="anio">2025</span><span class="rotulo">Validación 1</span><span class="c ent"></span><span class="c ent"></span><span class="c val"></span><span></span><span></span><span></span><span class="rotulo">Validación 2</span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c val"></span><span></span><span></span><span class="rotulo">Validación 3</span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c val"></span><span></span><span class="rotulo">Prueba final</span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c ent"></span><span class="c pru"></span></div>
+      <p class="secundario" style="margin-top:10px">Lila: entrena. Morado: valida, para elegir el modelo. Naranja: prueba final.</p></div>
+  </section>
+  <section><h2>Qué tan bien funciona según el tamaño</h2>
+    <table style="max-width:620px"><tr><th>Grupo</th><th class=n>Error medio 2025</th><th class=n>Como % de lo registrado</th></tr><tr><td>Comunas más chicas</td><td class=n>2,70</td><td class=n>33 %</td></tr><tr><td>Comunas chicas a medianas</td><td class=n>4,72</td><td class=n>20 %</td></tr><tr><td>Comunas medianas a grandes</td><td class=n>8,23</td><td class=n>17 %</td></tr><tr><td>Comunas más grandes</td><td class=n>18,80</td><td class=n>9 %</td></tr></table></section>
+  <section><h2>Lo que no puede hacer</h2><p>No cubre la VIF que no se registra, no identifica personas, no explica causas, pronostica un solo trimestre hacia adelante y sobreestima el segundo trimestre de cada año.</p></section>
+</main><footer class="pie-sitio"><div class="contenedor">Proyecto de Data Science, grupo 7, Universidad Diego Portales, 2026. Fuentes: CEAD e INE.</div></footer></body></html>

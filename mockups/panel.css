@@ -1,0 +1,82 @@
+/* Mockups del panel. Mismos tokens que 03_diseno.md. Esquinas rectas en todo. */
+:root {
+  --morado: #6D28D9;
+  --morado-oscuro: #4C1D95;
+  --morado-claro: #CDBBDD;
+  --naranja: #E9822B;
+  --naranja-texto: #A4520F;
+  --naranja-fondo: #FDF0E4;
+  --carbon: #2D2930;
+  --gris: #6B6570;
+  --gris-medio: #AAA4AC;
+  --linea: #DED9E0;
+  --fondo-suave: #F8F6F8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+html, body { background: #FFFFFF; }
+body { font-family: Inter, Arial, sans-serif; color: var(--carbon); font-size: 18px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+a { color: var(--morado-oscuro); text-underline-offset: 3px; }
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+.sitio { border-bottom: 1px solid var(--linea); }
+.sitio .contenedor { display: flex; align-items: center; gap: 16px; height: 76px; }
+.sitio img { width: 40px; height: 40px; }
+.sitio .marca { font-weight: 700; font-size: 19px; color: var(--carbon); text-decoration: none; }
+.sitio nav { margin-left: auto; display: flex; gap: 32px; }
+.sitio nav a { color: var(--carbon); text-decoration: none; font-size: 17px; }
+.sitio nav a.activo { color: var(--morado); font-weight: 600; }
+
+h1 { font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+h2 { font-size: 24px; line-height: 1.25; font-weight: 700; margin-bottom: 12px; }
+.secundario { color: var(--gris); font-size: 15px; line-height: 1.45; }
+.migas { font-size: 15px; color: var(--gris); padding-top: 32px; }
+section { margin-top: 56px; }
+p { max-width: 68ch; }
+p + p { margin-top: 12px; }
+
+.buscador label { display: block; font-weight: 600; margin-bottom: 8px; }
+.buscador .campo { height: 56px; border: 2px solid var(--carbon); display: flex; align-items: center; padding: 0 18px; font-size: 19px; color: var(--gris); max-width: 560px; }
+.ejemplos { margin-top: 12px; font-size: 16px; color: var(--gris); }
+
+.cifra { font-size: 72px; font-weight: 700; line-height: 1; color: var(--morado); letter-spacing: -1.5px; }
+.cifra-texto { font-size: 18px; margin-top: 8px; }
+.margen { margin-top: 18px; font-size: 17px; max-width: 46ch; }
+
+.dato dt { font-size: 15px; color: var(--gris); }
+.dato dd { font-size: 30px; font-weight: 600; margin-bottom: 18px; }
+
+.alerta { background: var(--naranja-fondo); border: 1px solid var(--naranja); padding: 20px 24px; }
+.alerta strong { color: var(--naranja-texto); font-size: 19px; display: block; margin-bottom: 6px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--carbon); padding: 10px 12px; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--linea); padding: 10px 12px; }
+th.n, td.n { text-align: right; }
+tr.con-alerta td { background: var(--naranja-fondo); }
+
+.boton { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; font-weight: 600; font-size: 16px; text-decoration: none; }
+.boton.primario { background: var(--morado); color: #FFFFFF; }
+.boton.secundario { border: 2px solid var(--carbon); color: var(--carbon); }
+
+.figura img { width: 100%; display: block; }
+.pie-sitio { border-top: 1px solid var(--linea); margin-top: 72px; padding: 28px 0 40px; font-size: 15px; color: var(--gris); }
+
+/* Diagrama de validación */
+.linea { display: grid; grid-template-columns: 120px repeat(6, 1fr); gap: 4px; font-size: 14px; max-width: 640px; }
+.linea .anio { text-align: center; color: var(--gris); }
+.linea .rotulo { display: flex; align-items: center; }
+.linea .c { height: 26px; }
+.ent { background: var(--morado-claro); }
+.val { background: var(--morado); }
+.pru { background: var(--naranja); }
+
+/* Móvil */
+.movil .contenedor { padding: 0 16px; }
+.movil .sitio .contenedor { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 10px; row-gap: 6px; }
+.movil .sitio nav { margin-left: 0; width: 100%; gap: 22px; }
+.movil .sitio nav a { font-size: 15px; }
+.movil h1 { font-size: 30px; }
+.movil .cifra { font-size: 56px; }
+.movil section { margin-top: 40px; }
+
+.nota-mockup { background: var(--carbon); color: #FFFFFF; font-size: 14px; padding: 8px 16px; }

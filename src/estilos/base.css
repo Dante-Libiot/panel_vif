@@ -1,0 +1,27 @@
+/* Base común a todas las páginas (03_diseno.md §3 y §4). Sin bordes redondeados, sombras ni degradados. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+html, body { background: var(--fondo); }
+body {
+  font-family: Inter, Arial, sans-serif;
+  color: var(--carbon);
+  font-size: 18px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+img, svg { display: block; }
+
+.ancho { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen); position: relative; }
+
+.saltar {
+  position: absolute; left: -9999px; top: 0; z-index: 10;
+  background: var(--blanco); color: var(--violeta); padding: 12px 18px; font-weight: 600;
+}
+.saltar:focus { left: 12px; top: 12px; }
+
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+
+.seccion { padding-top: var(--separacion); }
+.seccion h2 { font-size: 26px; font-weight: 700; margin-bottom: 26px; }
+.texto-gris { color: var(--gris); }

@@ -1,0 +1,28 @@
+/* Tokens del panel: los mismos colores de las presentaciones (mockups/v5/estilo.css, 03_diseno.md §2). */
+:root {
+  --portada: #7549C9;
+  --violeta: #6F3A8D;
+  --violeta-medio: #9B72B2;
+  --violeta-claro: #CDBBDD;
+  --magenta: #B51E82;
+  --naranja: #E9822B;
+  --naranja-texto: #A4520F;
+  --carbon: #2D2930;
+  --gris: #77717B;
+  --gris-medio: #AAA4AC;
+  --gris-claro: #DED9E0;
+  --fondo: #F8F6F8;
+  --banda-t2: #E6E1E8;
+  --blanco: #FFFFFF;
+
+  --ancho: 1200px;
+  --margen: 56px;
+  --separacion: 56px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --margen: 18px;
+    --separacion: 40px;
+  }
+}

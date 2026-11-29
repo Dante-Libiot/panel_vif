@@ -1,0 +1,32 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><title>Pronóstico comunal de VIF</title>
+<link rel="stylesheet" href="panel.css"></head><body><div class="nota-mockup">Mockup con datos reales de la prueba oficial: el panel visto a fines de 2025 T3, pronosticando 2025 T4. La versión final muestra 2026 T1.</div><header class="sitio"><div class="contenedor">
+  <img src="figuras/logo.svg" alt=""><a class="marca" href="#">Pronóstico comunal de VIF</a>
+  <nav><a href="#" class=activo>Buscar comuna</a><a href="#">Cómo funciona</a></nav>
+</div></header><main class="contenedor">
+  <section style="margin-top:64px">
+    <h1 style="max-width:22ch">Cuántas mujeres se registrarán como víctimas de VIF en tu comuna el próximo trimestre</h1>
+    <p style="margin-top:16px;font-size:20px">Un pronóstico por comuna para planificar atención y presupuesto antes de que empiece el trimestre.</p>
+    <div class="buscador" style="margin-top:32px"><label>Busca tu comuna</label><div class="campo">Ej.: Puente Alto</div></div>
+    <p class="ejemplos">Prueba con: <a href="#">Quilicura</a> · <a href="#">Alto Hospicio</a> · <a href="#">Zapallar</a></p>
+  </section>
+  <section style="display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--linea);padding-top:40px">
+    <div><div class="cifra" style="font-size:56px">25.733</div><p class="cifra-texto">mujeres registradas esperadas en todo Chile en 2025 T4</p></div>
+    <div><div class="cifra" style="font-size:56px;color:var(--naranja-texto)">18</div><p class="cifra-texto">comunas con alerta de aumento alto en 2025 T4</p></div>
+  </section>
+  <section style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+    <div>
+      <h2>Qué tan bien funciona</h2>
+      <p>En 2025, sin haber visto ese año, el modelo se equivocó en promedio 8,64 registros por comuna y trimestre, contra 9,81 de repetir lo del año anterior.</p>
+      <p><a href="#">Cómo lo validamos</a></p>
+    </div>
+    <div class="figura"><img src="figuras/mae_2025.svg" alt=""></div>
+  </section>
+  <section>
+    <h2>Lo que este pronóstico no es</h2>
+    <ul style="padding-left:22px;max-width:68ch">
+      <li>Son registros administrativos, no toda la VIF que ocurre.</li>
+      <li>No identifica personas ni explica por qué cambian los registros.</li>
+      <li>Tiene un error que depende del tamaño de la comuna, y cada ficha lo dice.</li>
+    </ul>
+  </section>
+</main><footer class="pie-sitio"><div class="contenedor">Proyecto de Data Science, grupo 7, Universidad Diego Portales, 2026. Fuentes: CEAD e INE.</div></footer></body></html>

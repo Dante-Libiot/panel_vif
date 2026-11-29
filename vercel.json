@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/versiones/:v(v\\d+)/:ruta*", "destination": "/versiones/:v/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

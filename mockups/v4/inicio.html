@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico comunal de VIF</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="portada"><div class="ancho">
+
+    <div class="barra"><span>Pronóstico comunal de VIF</span>
+      <nav><a class="activo" href="#">Buscar comuna</a><a href="#">Cómo funciona</a></nav></div>
+    <div class="contenido">
+      <p class="rotulo">Para municipalidades</p>
+      <h1 class="titulo">Cuántas mujeres se registrarán como víctimas de VIF en tu comuna el próximo trimestre</h1>
+      <div class="buscar"><label>Busca tu comuna</label><div class="campo">Ej.: Puente Alto</div>
+        <p class="ejemplos"><a href="#">Quilicura</a><a href="#">Alto Hospicio</a><a href="#">Zapallar</a></p></div>
+    </div>
+    <img class="serie" src="figuras/portada_pais.svg" alt="Total de registros del país desde 2020 y pronóstico del próximo trimestre">
+    <div class="pie-portada">
+      <div><p class="rotulo">Todo Chile en 2025 T4</p><b>25.733</b><p>mujeres registradas esperadas</p></div>
+      <div><p class="rotulo">Aumento alto esperado</p><b>18</b><p>comunas</p></div>
+      <div><p class="rotulo">Error medio en 2025</p><b>8,64</b><p>registros por comuna</p></div>
+    </div>
+</div></header>
+<main class="ancho">
+
+  <section class="seccion">
+    <h2>Comunas con aumento alto esperado en 2025 T4</h2>
+    <p class="nota-seccion">Aumento frente al mismo trimestre de 2024.</p>
+    <div class="lista-alertas"><a href="#"><div>Quilicura<span>Metropolitana de Santiago</span></div><b>+38</b></a><a href="#"><div>Providencia<span>Metropolitana de Santiago</span></div><b>+28</b></a><a href="#"><div>Retiro<span>Maule</span></div><b>+12</b></a><a href="#"><div>Cartagena<span>Valparaíso</span></div><b>+12</b></a><a href="#"><div>Río Claro<span>Maule</span></div><b>+8</b></a><a href="#"><div>María Pinto<span>Metropolitana de Santiago</span></div><b>+8</b></a><a href="#"><div>Catemu<span>Valparaíso</span></div><b>+7</b></a><a href="#"><div>Zapallar<span>Valparaíso</span></div><b>+7</b></a><a href="#"><div>Pichilemu<span>Libertador General Bernardo O'Higgins</span></div><b>+7</b></a><a href="#"><div>Hijuelas<span>Valparaíso</span></div><b>+7</b></a><a href="#"><div>Porvenir<span>Magallanes y de la Antártica Chilena</span></div><b>+7</b></a><a href="#"><div>Chanco<span>Maule</span></div><b>+6</b></a><a href="#"><div>Lolol<span>Libertador General Bernardo O'Higgins</span></div><b>+5</b></a><a href="#"><div>Melipeuco<span>La Araucanía</span></div><b>+4</b></a><a href="#"><div>Canela<span>Coquimbo</span></div><b>+4</b></a><a href="#"><div>María Elena<span>Antofagasta</span></div><b>+4</b></a><a href="#"><div>Perquenco<span>La Araucanía</span></div><b>+4</b></a><a href="#"><div>Contulmo<span>Biobío</span></div><b>+3</b></a></div>
+  </section>
+  <section class="seccion dos-col">
+    <div><h2>Error en 2025</h2><p class="nota-seccion" style="margin-top:0">Pronosticado sin conocer ese año.</p></div>
+    <picture class="figura"><source media="(max-width: 640px)" srcset="figuras/error_2025_movil.svg"><img src="figuras/error_2025.svg" alt=""></picture>
+  </section>
+  <footer><span>Fuente: CEAD e INE. Cuenta registros administrativos, no toda la VIF que ocurre.</span><span>Grupo 7, Data Science UDP 2026</span></footer>
+</main>
+</body>
+</html>

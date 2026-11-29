@@ -1,0 +1,5 @@
+.pie { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--gris); padding: 40px 0 34px; }
+
+@media (max-width: 640px) {
+  .pie { flex-direction: column; gap: 6px; }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alto Hospicio: pronóstico de VIF registrada</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="portada">
+  <div class="elipse e1"></div><div class="elipse e2"></div>
+  <img class="mano" src="figuras/mano_cinta.png" alt="">
+  <div class="ancho">
+    <div class="barra"><span>Pronóstico comunal de VIF</span>
+      <nav><a class="activo" href="#">Buscar comuna</a><a href="#">Cómo funciona</a></nav></div>
+    <div class="contenido">
+      <p class="rotulo">Comuna</p>
+      <h1>Alto Hospicio</h1>
+      <span class="resaltado">339 mujeres registradas</span><br>
+      <span class="resaltado">esperadas para 2025 T4</span>
+    </div>
+    <div class="pie-portada">
+      <div><p class="rotulo">Región</p><p>Tarapacá</p></div>
+      <div><p class="rotulo">Mujeres según el INE</p><p>72.791 en 2025</p></div>
+      <div><p class="rotulo">Tamaño</p><p>Comunas más grandes</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="ancho">
+  <section class="seccion">
+    <h2>Con qué se compara</h2>
+    <div class="cifras">
+      <div><b>356</b><span>mismo trimestre de 2024</span></div>
+      <div><b>340</b><span>trimestre anterior, 2025 T3</span></div>
+      <div><b>−17</b><span>diferencia frente a 2024 T4</span></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <dl class="tabla-rotulos">
+      <dt>Margen</dt><dd>En comunas más grandes el modelo se equivoca en promedio 18,8 registros por trimestre.</dd>
+      
+      <dt>Alcance</dt><dd>Son registros administrativos, no toda la VIF que ocurre. El modelo no identifica personas ni explica causas, y suele sobrestimar el segundo trimestre de cada año.</dd>
+    </dl>
+  </section>
+
+  <section class="seccion">
+    <h2>Registros desde 2020</h2>
+    <div class="leyenda"><span style="--c: var(--carbon)">Registrado</span><span style="--c: var(--violeta)">Pronóstico hecho sin conocer 2025</span></div>
+    <picture class="figura"><source media="(max-width: 640px)" srcset="figuras/historia_01107_movil.svg"><img src="figuras/historia_01107.svg" alt=""></picture>
+    <p class="fuente">Fuente: elaboración propia con datos de CEAD e INE. El último punto es 2025 T4 con su margen de error.</p>
+  </section>
+
+  <section class="seccion acciones">
+    <a class="boton primario" href="#">Imprimir ficha</a><a class="boton secundario" href="#">Buscar otra comuna</a>
+  </section>
+
+  <footer><span>Grupo 7</span><span>Proyecto de Data Science, Universidad Diego Portales, 2026</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Portada violeta de ancho completo (03_diseno.md §4, mockups/v5/estilo.css .portada). */
+.portada { background: var(--portada); color: var(--blanco); position: relative; overflow: hidden; }
+
+.barra {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 22px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+  position: relative;
+}
+.marca { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
+.marca img { width: 34px; height: auto; }
+.nav { display: flex; }
+.nav a { text-decoration: none; margin-left: 32px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+.nav a.activo { font-weight: 700; }
+
+.contenido { position: relative; padding: 37px 0 40px; max-width: 700px; }
+.contenidoCorto { padding: 40px 0 44px; }
+
+.rotulo { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
+
+.titulo { font-size: 50px; line-height: 1.05; max-width: 640px; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .barra { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 10px; }
+  .nav a { margin: 0 22px 0 0; }
+  .contenido { padding: 7px 0 10px; max-width: none; }
+  .contenidoCorto { padding: 26px 0 34px; }
+  .titulo { font-size: 32px; }
+}

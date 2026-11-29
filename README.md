@@ -1,0 +1,37 @@
+# Panel comunal de VIF
+
+Sitio estático donde una municipalidad busca su comuna y ve cuántas mujeres se espera que queden registradas como víctimas de VIF el próximo trimestre, con el error típico del modelo para comunas de su tamaño. Sale del Proyecto Semestral de Data Science del grupo 7 (UDP, 2026-2).
+
+## Regenerar los datos
+
+```bash
+pip install -r pipeline/requirements.txt
+python -m pipeline.main --datos <ruta a la carpeta del proyecto>
+```
+
+Escribe los JSON en `public/datos/` y termina con las verificaciones de `pipeline/verificar.py`. (Fase 1, pendiente.)
+
+## Correr el sitio
+
+Requiere Node 22.12 o superior.
+
+```bash
+npm install
+npm run dev        # desarrollo en http://localhost:5173
+npm run build      # construye dist/
+npm run preview    # sirve dist/ en http://localhost:4173 (respaldo sin internet)
+```
+
+## Publicar
+
+- Producción (la URL del QR) solo recibe versiones aprobadas por el grupo.
+- Desde esta carpeta: `npx vercel` crea una vista previa y `npx vercel --prod` publica en producción.
+- Cada versión aprobada se archiva en `public/versiones/vN/` y queda visible en `/versiones`. Ver `VERSIONES.md`.
+- Las construcciones archivadas usan `vite build --base=/versiones/vN/ --mode archivar` (el modo `archivar` desactiva la copia de `public/`).
+
+## De dónde salen los datos
+
+Registros de víctimas de VIF por comuna y trimestre del CEAD (Subsecretaría de Prevención del Delito) y proyecciones de población del INE. El modelo es un random forest (conjunto B) entrenado con 2020 a 2025; el sitio no calcula nada, solo muestra los JSON del pipeline.
+
+- https://cead.spd.gov.cl/estadisticas-delictuales/?r=1
+- https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/estimaciones-y-proyecciones-de-poblacion

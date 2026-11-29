@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="345.6pt" height="244.8pt" viewBox="0 0 345.6 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T00:45:27.242437</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.8 
+L 345.6 244.8 
+L 345.6 0 
+L 0 0 
+L 0 244.8 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 185.309687 196.316719 
+L 319.943672 196.316719 
+L 319.943672 12.96 
+L 185.309687 12.96 
+L 185.309687 196.316719 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 185.309687 187.982322 
+L 303.118315 187.982322 
+L 303.118315 152.030025 
+L 185.309687 152.030025 
+z
+" clip-path="url(#p44c2fefc7f)" style="fill: #aaa4ac"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 185.309687 122.614508 
+L 291.009039 122.614508 
+L 291.009039 86.66221 
+L 185.309687 86.66221 
+z
+" clip-path="url(#p44c2fefc7f)" style="fill: #aaa4ac"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 185.309687 57.246694 
+L 278.317696 57.246694 
+L 278.317696 21.294396 
+L 185.309687 21.294396 
+z
+" clip-path="url(#p44c2fefc7f)" style="fill: #6f3a8d"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m50133d7b4a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #2d2930; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m50133d7b4a" x="185.309687" y="196.316719" style="fill: #2d2930; stroke: #2d2930; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: middle" x="185.309687" y="212.772187" transform="rotate(-0 185.309687 212.772187)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m50133d7b4a" x="239.163281" y="196.316719" style="fill: #2d2930; stroke: #2d2930; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: middle" x="239.163281" y="212.772187" transform="rotate(-0 239.163281 212.772187)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m50133d7b4a" x="293.016875" y="196.316719" style="fill: #2d2930; stroke: #2d2930; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: middle" x="293.016875" y="212.772187" transform="rotate(-0 293.016875 212.772187)">10</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font: 13px 'Inter'; text-anchor: middle" x="252.62668" y="229.181094" transform="rotate(-0 252.62668 229.181094)">Error por comuna y trimestre</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4"/>
+     <g id="text_5">
+      <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: end" x="181.809687" y="174.881174" transform="rotate(-0 181.809687 174.881174)">Repetir el trimestre anterior</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5"/>
+     <g id="text_6">
+      <text style="fill: #2d2930; font: 13px 'Inter'" transform="translate(20.473594 103.456172)">Repetir el mismo trimestre</text>
+      <text style="fill: #2d2930; font: 13px 'Inter'" transform="translate(85.325312 117.461641)">del año anterior</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: end" x="181.809687" y="44.366951" transform="rotate(-0 181.809687 44.366951)">Este pronóstico</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 185.309687 196.316719 
+L 319.943672 196.316719 
+" style="fill: none; stroke: #2d2930; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: start" x="304.733923" y="173.404455" transform="rotate(-0 304.733923 173.404455)">10,94</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: start" x="292.624647" y="108.036641" transform="rotate(-0 292.624647 108.036641)">9,81</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #2d2930; font: 13px 'Inter'; text-anchor: start" x="279.933304" y="42.668826" transform="rotate(-0 279.933304 42.668826)">8,64</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p44c2fefc7f">
+   <rect x="185.309687" y="12.96" width="134.633984" height="183.356719"/>
+  </clipPath>
+ </defs>
+</svg>
