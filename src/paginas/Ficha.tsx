@@ -4,9 +4,11 @@ import { Pagina } from '../componentes/Pagina';
 import { Portada, estilosPortada as portada } from '../componentes/Portada';
 import { cargarComuna, cargarComunas, cargarResumen } from '../lib/datos';
 import { armarVista, type VistaFicha } from '../lib/ficha';
-import { conSigno, entero } from '../lib/formato';
+import { VIOLETAS_EDAD } from '../lib/colores';
+import { conSigno, decimal, entero, porcentaje } from '../lib/formato';
 import { useTitulo } from '../lib/titulo';
 import { useCarga } from '../lib/useCarga';
+import { Torta } from '../componentes/graficos/Torta';
 import { NoEncontrada } from './NoEncontrada';
 import css from './Ficha.module.css';
 
@@ -23,7 +25,7 @@ async function cargarFicha(slug: string): Promise<VistaFicha | null> {
   const indice = comunas.find((c) => c.slug === slug);
   if (!indice) return null;
   const comuna = await cargarComuna(indice.codigo);
-  return armarVista(comuna, indice, resumen);
+  return armarVista(comuna, indice, resumen, comunas);
 }
 
 export function Ficha() {
@@ -125,6 +127,8 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
         </details>
       </section>
 
+      <Mujeres vista={v} />
+
       <section className={`seccion ${css.acciones}`}>
         <button type="button" className={`${css.boton} ${css.primario}`} onClick={() => window.print()}>
           Imprimir ficha
@@ -140,6 +144,75 @@ function FichaLista({ vista: v }: { vista: VistaFicha }) {
         {url}
       </p>
     </Pagina>
+  );
+}
+
+function textoRango({ desde, hasta }: VistaFicha['rangoTamano']): string {
+  if (desde === null && hasta !== null) return `hasta ${entero(hasta)} mujeres`;
+  if (hasta === null && desde !== null) return `más de ${entero(desde - 1)} mujeres`;
+  if (desde !== null && hasta !== null) return `entre ${entero(desde)} y ${entero(hasta)} mujeres`;
+  return '';
+}
+
+/** Para conversar sobre la comuna: edades y tamaño. No sale en la ficha impresa, que sigue cabiendo en una hoja. */
+function Mujeres({ vista: v }: { vista: VistaFicha }) {
+  const porciones = v.edades.map((e, i) => ({
+    rotulo: e.rotulo,
+    proporcion: e.proporcion,
+    color: VIOLETAS_EDAD[i] ?? VIOLETAS_EDAD[0],
+    titulo: `${e.rotulo}: ${porcentaje(e.proporcion)}`,
+  }));
+  return (
+    <section className={`seccion ${css.mujeres}`} aria-labelledby="titulo-mujeres">
+      <h2 id="titulo-mujeres">Las mujeres de {v.nombre}</h2>
+      <div className={css.mujeresColumnas}>
+        <div>
+          <h3 className={css.subtitulo}>Por edad, en {v.anoPoblacion}</h3>
+          <div className={css.edades}>
+            <Torta porciones={porciones} className={css.torta} />
+            <ul className={css.listaEdades}>
+              {porciones.map((p, i) => (
+                <li key={p.rotulo} style={{ '--c': p.color } as CSSProperties}>
+                  <span>{p.rotulo}</span>
+                  <b data-cifra={`edad-${v.edades[i]?.clave ?? i}`}>{porcentaje(p.proporcion)}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className={css.notaIzquierda}>
+            Parte de las {entero(v.poblacion)} mujeres que proyecta el INE para la comuna en {v.anoPoblacion}.
+          </p>
+        </div>
+        <div>
+          <h3 className={css.subtitulo}>Por tamaño</h3>
+          <p className={css.grupo} data-cifra="grupo">
+            {v.tamano}
+          </p>
+          <p className={css.grupoRango} data-cifra="grupo-rango">
+            {textoRango(v.rangoTamano)}, {v.comunasEnGrupo} comunas en este grupo.
+          </p>
+          <p className={css.notaIzquierda}>
+            Los cuatro grupos reúnen cada uno a un cuarto de las 346 comunas, según las mujeres que tenían en{' '}
+            {v.anoPrueba}. Cada comuna se compara con las de su grupo.
+          </p>
+          <dl className={css.errores}>
+            <div>
+              <dt>Error del modelo en {v.anoPrueba}, en esta comuna</dt>
+              <dd data-cifra="error-comuna">
+                En promedio {decimal(v.errorComuna.mae, 1)} por trimestre
+                {v.errorComuna.relativo === null ? '' : `, el ${porcentaje(v.errorComuna.relativo)} de lo registrado`}
+              </dd>
+            </div>
+            <div>
+              <dt>En todo su grupo</dt>
+              <dd data-cifra="error-grupo">
+                En promedio {decimal(v.errorGrupo.mae, 1)} por trimestre, el {porcentaje(v.errorGrupo.relativo)} de lo registrado
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
   );
 }
 

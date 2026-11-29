@@ -8,4 +8,11 @@ export const COLOR = {
   grisClaro: '#DED9E0',
   bandaT2: '#E6E1E8',
   blanco: '#FFFFFF',
+  fondo: '#F8F6F8',
 } as const;
+
+/**
+ * Seis tonos del mismo violeta, de claro a oscuro con pasos parejos de luminosidad (OKLCH, L de 0,84 a 0,34),
+ * para los rangos de edad de menor a mayor. Cada tono va con su rótulo y su porcentaje escritos al lado.
+ */
+export const VIOLETAS_EDAD = ['#DABEEC', '#C099D9', '#A476C1', '#8756A5', '#6A3986', '#4A2360'] as const;

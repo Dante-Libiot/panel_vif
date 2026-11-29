@@ -43,7 +43,15 @@ export type Resumen = {
   grupos: Grupo[];
   total_pronosticado_2026T1: number;
   comunas_con_alerta_2026T1: number;
+  datos: { comunas: number; trimestres: number; primer_ano: number; ultimo_ano: number; filas_modelo: number };
+  error_relativo_grupos_reglas_2025: {
+    mismo_trimestre_ano_anterior: Record<IdGrupo, number>;
+    trimestre_anterior: Record<IdGrupo, number>;
+  };
+  total_pais_2025: { periodo: string; registrado: number; pronostico: number }[];
 };
+
+export type RangoEdad = 'menor_14' | '14_17' | '18_29' | '30_44' | '45_64' | '65_mas';
 
 export type ComunaIndice = {
   codigo: string;
@@ -73,6 +81,7 @@ export type Comuna = {
   region: string;
   grupo: IdGrupo;
   poblacion_femenina_2026: number;
+  proporciones_2026: Record<RangoEdad, number>;
   proximo: {
     periodo: string;
     pronostico: number;
@@ -97,6 +106,7 @@ function exigir(condicion: unknown, que: string): asserts condicion {
 const esNumero = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const esTexto = (x: unknown): x is string => typeof x === 'string' && x.length > 0;
 const GRUPOS: readonly string[] = ['grupo_1', 'grupo_2', 'grupo_3', 'grupo_4'];
+export const RANGOS_EDAD: readonly RangoEdad[] = ['menor_14', '14_17', '18_29', '30_44', '45_64', '65_mas'];
 
 function validarResumen(d: unknown): Resumen {
   const r = d as Resumen;
@@ -105,6 +115,15 @@ function validarResumen(d: unknown): Resumen {
   exigir(esNumero(r.comunas_con_alerta_2026T1), 'resumen: comunas con alerta');
   exigir(Array.isArray(r.grupos) && r.grupos.length === 4, 'resumen: grupos');
   for (const g of r.grupos) exigir(GRUPOS.includes(g.id) && esTexto(g.nombre) && esNumero(g.mae_2025), `resumen: ${g.id}`);
+  exigir(r.datos && esNumero(r.datos.comunas) && esNumero(r.datos.trimestres) && esNumero(r.datos.filas_modelo), 'resumen: datos');
+  const reglas = r.error_relativo_grupos_reglas_2025;
+  exigir(reglas && GRUPOS.every((g) => esNumero(reglas.mismo_trimestre_ano_anterior?.[g as IdGrupo])), 'resumen: error de las reglas');
+  exigir(
+    Array.isArray(r.total_pais_2025) &&
+      r.total_pais_2025.length === 4 &&
+      r.total_pais_2025.every((t) => esTexto(t.periodo) && esNumero(t.registrado) && esNumero(t.pronostico)),
+    'resumen: total del país 2025',
+  );
   return r;
 }
 
@@ -121,6 +140,11 @@ function validarComuna(d: unknown, codigo: string): Comuna {
   const c = d as Comuna;
   exigir(c && c.codigo === codigo && esTexto(c.nombre) && GRUPOS.includes(c.grupo), `comuna ${codigo}`);
   exigir(esNumero(c.poblacion_femenina_2026), `comuna ${codigo}: población`);
+  exigir(
+    c.proporciones_2026 && RANGOS_EDAD.every((k) => esNumero(c.proporciones_2026[k])),
+    `comuna ${codigo}: proporciones por edad`,
+  );
+  exigir(c.error_comuna_2025 && esNumero(c.error_comuna_2025.mae), `comuna ${codigo}: error 2025`);
   const p = c.proximo;
   exigir(
     p &&

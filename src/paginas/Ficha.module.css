@@ -45,6 +45,24 @@
 .primario { background: var(--violeta); color: var(--blanco); }
 .secundario { border: 2px solid var(--violeta); color: var(--violeta); background: transparent; }
 
+/* Las mujeres de la comuna */
+.mujeresColumnas { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; }
+.subtitulo { font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gris); margin-bottom: 16px; }
+.edades { display: flex; align-items: center; gap: 32px; }
+.torta { flex: none; width: 200px; height: 200px; }
+.listaEdades { list-style: none; padding: 0; margin: 0; flex: 1; min-width: 0; font-size: 15px; }
+.listaEdades li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--gris-claro); }
+.listaEdades li::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--c); align-self: center; }
+.listaEdades span { flex: 1; }
+.listaEdades b { font-weight: 700; color: var(--carbon); font-variant-numeric: tabular-nums; }
+.notaIzquierda { font-size: 13px; color: var(--gris); margin-top: 14px; max-width: 46ch; }
+.grupo { font-size: 30px; font-weight: 700; color: var(--violeta); line-height: 1.1; }
+.grupoRango { font-size: 16px; margin-top: 6px; }
+.errores { margin: 22px 0 0; }
+.errores div { padding: 8px 0; border-top: 1px solid var(--gris-claro); }
+.errores dt { font-size: 13px; color: var(--gris); }
+.errores dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+
 /* Estados */
 .esqueleto { display: inline-block; height: 0.8em; background: var(--gris-claro); vertical-align: middle; }
 .esqueletoGrafico { height: 350px; background: var(--gris-claro); }
@@ -69,6 +87,11 @@
   .leyenda { flex-direction: column; align-items: flex-start; gap: 4px; }
   .esqueletoGrafico { height: 262px; }
   .tabla table { font-size: 14px; }
+  .mujeresColumnas { grid-template-columns: 1fr; gap: 34px; }
+  .edades { gap: 20px; }
+  .torta { width: 128px; height: 128px; }
+  .listaEdades { font-size: 14px; }
+  .grupo { font-size: 24px; }
   .tabla th, .tabla td { padding: 6px 10px; }
 }
 
@@ -85,6 +108,6 @@
   .cifras span { font-size: 12px; }
   .leyenda { font-size: 11px; }
   .nota { font-size: 11px; }
-  .tabla, .acciones { display: none; }
+  .tabla, .acciones, .mujeres { display: none; }
   .soloImpresion { display: block; font-size: 11px; color: var(--carbon); padding-top: 18px; }
 }
