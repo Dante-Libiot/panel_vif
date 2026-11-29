@@ -53,7 +53,7 @@ export function Resultados() {
           </button>
         </section>
       ) : carga.estado === 'cargando' ? (
-        <section className="seccion" aria-busy="true">
+        <section className={`seccion ${css.cargando}`} aria-busy="true">
           <h2>Los datos</h2>
           <div className={css.esperaGrafico} />
         </section>

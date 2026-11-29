@@ -27,6 +27,8 @@
 .figura { width: 100%; }
 .figura svg { width: 100%; height: auto; }
 .esperaGrafico { height: 240px; background: var(--gris-claro); }
+/* Mientras cargan los datos el pie queda bajo el borde de la pantalla: así no salta (CLS). */
+.cargando { min-height: 100vh; }
 
 .texto p { margin-bottom: 14px; font-size: 17px; max-width: 42ch; }
 .texto b { color: var(--violeta); }

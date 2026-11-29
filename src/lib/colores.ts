@@ -3,7 +3,7 @@ export const COLOR = {
   violeta: '#6F3A8D',
   magenta: '#B51E82',
   carbon: '#2D2930',
-  gris: '#77717B',
+  gris: '#736D77',
   grisMedio: '#AAA4AC',
   grisClaro: '#DED9E0',
   bandaT2: '#E6E1E8',

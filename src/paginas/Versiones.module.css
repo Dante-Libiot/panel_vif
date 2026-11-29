@@ -12,7 +12,7 @@
 .qr { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--magenta); margin-top: 4px; }
 .lista a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--violeta); }
 
-.esqueleto { height: 150px; background: var(--gris-claro); }
+.esqueleto { height: 150px; background: var(--gris-claro); margin-bottom: 100vh; }
 .boton {
   display: inline-flex; align-items: center; height: 46px; padding: 0 22px; margin-top: 16px;
   border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
