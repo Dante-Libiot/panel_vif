@@ -51,6 +51,10 @@ def main() -> None:
     print('3/6 Error por tamaño y alertas de 2025...')
     h2025 = historia.loc[historia['ano'].eq(2025)]
     error_grupo_2025 = error_por_grupo(h2025)
+    error_grupo_reglas_2025 = {
+        'mismo_trimestre_ano_anterior': error_por_grupo(h2025, 'victimas_mismo_trimestre_ano_anterior'),
+        'trimestre_anterior': error_por_grupo(h2025, 'victimas_trimestre_anterior'),
+    }
     metricas_2025 = metricas_alertas(h2025)
     mae_reglas = {
         'trimestre_anterior': float((h2025['victimas_trimestre_anterior'] - h2025[c.OBJETIVO]).abs().mean()),
@@ -79,6 +83,8 @@ def main() -> None:
         'mae_por_ano': maes,
         'mae_reglas_2025': mae_reglas,
         'error_grupo_2025': error_grupo_2025,
+        'error_grupo_reglas_2025': error_grupo_reglas_2025,
+        'registros': registros,
         'metricas_alertas_2025': metricas_2025,
         'umbrales_2025': detalle[2025]['umbrales'],
         'cortes_2025': cortes_2025,

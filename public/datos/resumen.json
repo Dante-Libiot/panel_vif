@@ -57,5 +57,48 @@
     }
   ],
   "total_pronosticado_2026T1": 25690.9,
-  "comunas_con_alerta_2026T1": 18
+  "comunas_con_alerta_2026T1": 18,
+  "datos": {
+    "comunas": 346,
+    "trimestres": 28,
+    "primer_ano": 2019,
+    "ultimo_ano": 2025,
+    "filas_modelo": 8304
+  },
+  "error_relativo_grupos_reglas_2025": {
+    "mismo_trimestre_ano_anterior": {
+      "grupo_1": 0.39,
+      "grupo_2": 0.25,
+      "grupo_3": 0.2,
+      "grupo_4": 0.1
+    },
+    "trimestre_anterior": {
+      "grupo_1": 0.42,
+      "grupo_2": 0.27,
+      "grupo_3": 0.21,
+      "grupo_4": 0.11
+    }
+  },
+  "total_pais_2025": [
+    {
+      "periodo": "2025_T1",
+      "registrado": 26697,
+      "pronostico": 26474.5
+    },
+    {
+      "periodo": "2025_T2",
+      "registrado": 22810,
+      "pronostico": 24916.0
+    },
+    {
+      "periodo": "2025_T3",
+      "registrado": 24067,
+      "pronostico": 24519.1
+    },
+    {
+      "periodo": "2025_T4",
+      "registrado": 26205,
+      "pronostico": 25732.9
+    }
+  ]
 }

@@ -61,9 +61,13 @@ def metricas_alertas(filas: pd.DataFrame) -> dict:
     }
 
 
-def error_por_grupo(filas: pd.DataFrame) -> dict[str, dict]:
-    """MAE y error relativo (MAE / promedio registrado) por grupo de tamaño."""
-    error = (filas['prediccion'] - filas[c.OBJETIVO]).abs()
+def error_por_grupo(filas: pd.DataFrame, columna: str = 'prediccion') -> dict[str, dict]:
+    """MAE y error relativo (MAE / promedio registrado) por grupo de tamaño.
+
+    columna: 'prediccion' para el modelo, o la columna de una regla simple
+    ('victimas_mismo_trimestre_ano_anterior', 'victimas_trimestre_anterior').
+    """
+    error = (filas[columna] - filas[c.OBJETIVO]).abs()
     salida = {}
     for grupo in c.GRUPOS:
         mascara = filas['grupo_tamano'].eq(grupo)

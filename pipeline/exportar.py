@@ -85,6 +85,26 @@ def exportar(r: dict, salida: Path) -> dict:
         ],
         'total_pronosticado_2026T1': r1(proximo['prediccion'].sum()),
         'comunas_con_alerta_2026T1': int(proximo['alerta'].sum()),
+        # Página Resultados: lo mismo que muestra el afiche, calculado aquí.
+        'datos': {
+            'comunas': int(base['codigo_comuna'].nunique()),
+            'trimestres': int(r['registros'][['ano', 'trimestre']].drop_duplicates().shape[0]),
+            'primer_ano': int(r['registros']['ano'].min()),
+            'ultimo_ano': int(r['registros']['ano'].max()),
+            'filas_modelo': int(len(base)),
+        },
+        'error_relativo_grupos_reglas_2025': {
+            regla: {g: r2(v[g]['relativo']) for g in c.GRUPOS}
+            for regla, v in r['error_grupo_reglas_2025'].items()
+        },
+        'total_pais_2025': [
+            {
+                'periodo': f'2025_T{int(t)}',
+                'registrado': int(filas[c.OBJETIVO].sum()),
+                'pronostico': r1(filas['prediccion'].sum()),
+            }
+            for t, filas in h2025.groupby('trimestre')
+        ],
     }
     _escribir(salida / 'resumen.json', resumen)
 

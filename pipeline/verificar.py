@@ -60,6 +60,20 @@ def verificar(r: dict, salida: Path) -> list[tuple[str, object, object, bool]]:
         e = r['error_grupo_2025'][grupo]
         chequeo(f'MAE 2025 {grupo}', e['mae'], f'{MAE_GRUPO_ESPERADO[grupo]} ± {c.TOLERANCIA_MAE}', abs(e['mae'] - MAE_GRUPO_ESPERADO[grupo]) <= c.TOLERANCIA_MAE)
         chequeo(f'error relativo 2025 {grupo}', round(e['relativo'], 2), RELATIVO_GRUPO_ESPERADO[grupo], round(e['relativo'], 2) == RELATIVO_GRUPO_ESPERADO[grupo])
+
+    # Cifras de la página Resultados, contra el afiche de la feria (grupo 7).
+    d = resumen['datos']
+    chequeo('9. trimestres en los datos (afiche)', d['trimestres'], 28, d['trimestres'] == 28)
+    chequeo('9. filas del modelo (afiche)', d['filas_modelo'], 8304, d['filas_modelo'] == 8304)
+    afiche_regla = {'grupo_1': 0.39, 'grupo_2': 0.25, 'grupo_3': 0.20, 'grupo_4': 0.10}
+    for grupo, esperado in afiche_regla.items():
+        v = resumen['error_relativo_grupos_reglas_2025']['mismo_trimestre_ano_anterior'][grupo]
+        chequeo(f'9. error relativo año anterior {grupo} (afiche)', v, esperado, abs(v - esperado) <= 0.005)
+    t2 = next(t for t in resumen['total_pais_2025'] if t['periodo'] == '2025_T2')
+    exceso = 100 * (t2['pronostico'] - t2['registrado']) / t2['registrado']
+    chequeo('9. pronóstico país 2025 T2 sobre lo registrado, % (afiche)', round(exceso, 1), 9.2, round(exceso, 1) == 9.2)
+    suma = sum(t['registrado'] for t in resumen['total_pais_2025'])
+    chequeo('9. suma de los trimestres 2025', suma, resumen['total_registrado_2025'], suma == resumen['total_registrado_2025'])
     for regla, esperado in MAE_REGLAS_ESPERADO.items():
         valor = r['mae_reglas_2025'][regla]
         chequeo(f'MAE 2025 regla {regla}', valor, esperado, round(valor, 2) == esperado)
