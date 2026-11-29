@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#FFFFFF"/>
+  <!-- cada fila es una ventana: celdas de entrenamiento, una de validación y la prueba final -->
+  <g fill="#CDBBDD">
+    <rect x="20" y="36" width="30" height="34"/><rect x="54" y="36" width="30" height="34"/>
+    <rect x="20" y="78" width="30" height="34"/><rect x="54" y="78" width="30" height="34"/><rect x="88" y="78" width="30" height="34"/>
+    <rect x="20" y="120" width="30" height="34"/><rect x="54" y="120" width="30" height="34"/><rect x="88" y="120" width="30" height="34"/><rect x="122" y="120" width="30" height="34"/>
+    <rect x="20" y="162" width="30" height="34"/><rect x="54" y="162" width="30" height="34"/><rect x="88" y="162" width="30" height="34"/><rect x="122" y="162" width="30" height="34"/><rect x="156" y="162" width="30" height="34"/>
+  </g>
+  <g fill="#6D28D9">
+    <rect x="88" y="36" width="30" height="34"/>
+    <rect x="122" y="78" width="30" height="34"/>
+    <rect x="156" y="120" width="30" height="34"/>
+  </g>
+  <rect x="190" y="162" width="30" height="34" fill="#E9822B"/>
+</svg>

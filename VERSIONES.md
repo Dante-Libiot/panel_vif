@@ -3,3 +3,4 @@
 | Versión | Fecha | Qué cambió | Aprobó | Commit |
 |---|---|---|---|---|
 | v1 | 2026-11-28 | Esqueleto: encabezado, fuente Inter, colores y rutas | Dante | 586e49e |
+| v2 | 2026-11-29 | Ficha por comuna con gráfico, alerta y línea de comparación, inicio, resultados, edades y cómo funciona | Dante | 88b83ca |

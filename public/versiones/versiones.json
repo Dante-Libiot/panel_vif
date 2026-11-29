@@ -5,5 +5,12 @@
     "cambio": "Esqueleto: encabezado, fuente Inter, colores y rutas",
     "aprobo": "Dante",
     "commit": "586e49e"
+  },
+  {
+    "version": "v2",
+    "fecha": "2026-11-29",
+    "cambio": "Ficha por comuna con gráfico, alerta y línea de comparación, inicio, resultados, edades y cómo funciona",
+    "aprobo": "Dante",
+    "commit": "88b83ca"
   }
 ]
