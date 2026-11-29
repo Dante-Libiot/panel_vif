@@ -10,10 +10,12 @@
   .mosaico { width: 34vw; right: var(--margen); top: 110px; }
 }
 @media screen and (max-width: 959px) {
-  .mosaico { position: static; width: 100%; max-width: 520px; margin: 0 0 30px; }
+  .mosaico { position: static; width: 100%; max-width: 460px; margin: 6px auto 30px; }
+  .mosaico p { text-align: center; }
 }
 
 @media (max-width: 640px) {
-  .mosaico { position: static; width: 100%; margin: 4px 0 22px; }
+  .mosaico { position: static; width: 100%; max-width: none; margin: 4px 0 22px; }
+  .mosaico p { text-align: left; }
   .celdas { gap: 3px; }
 }
