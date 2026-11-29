@@ -1,0 +1,9 @@
+[
+  {
+    "version": "v1",
+    "fecha": "2026-11-28",
+    "cambio": "Esqueleto: encabezado, fuente Inter, colores y rutas",
+    "aprobo": "Dante",
+    "commit": "586e49e"
+  }
+]
