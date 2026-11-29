@@ -1,0 +1,61 @@
+{
+  "generado": "2026-11-28",
+  "trimestre_pronostico": "2026_T1",
+  "datos_hasta": "2025_T4",
+  "total_registrado_2025": 99779,
+  "mae_prueba_2025": {
+    "modelo": 8.64,
+    "trimestre_anterior": 10.94,
+    "mismo_trimestre_ano_anterior": 9.81
+  },
+  "mejora_vs_ano_anterior_pct": 12.0,
+  "alertas_2025": {
+    "alertas": 149,
+    "aciertos": 58,
+    "aumentos_altos_reales": 208,
+    "precision": 0.39,
+    "recall": 0.28
+  },
+  "mae_por_ano": {
+    "2022": 10.32,
+    "2023": 9.23,
+    "2024": 9.54,
+    "2025": 8.64
+  },
+  "grupos": [
+    {
+      "id": "grupo_1",
+      "nombre": "Comunas más chicas",
+      "poblacion_hasta": 4813.75,
+      "mae_2025": 2.7,
+      "error_relativo_2025": 0.33,
+      "umbral_2026T1": 3.0
+    },
+    {
+      "id": "grupo_2",
+      "nombre": "Comunas chicas a medianas",
+      "poblacion_hasta": 10391.0,
+      "mae_2025": 4.72,
+      "error_relativo_2025": 0.2,
+      "umbral_2026T1": 6.0
+    },
+    {
+      "id": "grupo_3",
+      "nombre": "Comunas medianas a grandes",
+      "poblacion_hasta": 28316.0,
+      "mae_2025": 8.23,
+      "error_relativo_2025": 0.17,
+      "umbral_2026T1": 9.0
+    },
+    {
+      "id": "grupo_4",
+      "nombre": "Comunas más grandes",
+      "poblacion_hasta": null,
+      "mae_2025": 18.8,
+      "error_relativo_2025": 0.09,
+      "umbral_2026T1": 20.0
+    }
+  ],
+  "total_pronosticado_2026T1": 25690.9,
+  "comunas_con_alerta_2026T1": 18
+}

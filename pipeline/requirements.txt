@@ -1,0 +1,5 @@
+# Versiones fijadas. scikit-learn 1.6.1 reproduce exactamente predicciones_2025.csv de ENTREGA_3.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.6.1
+openpyxl==3.1.5

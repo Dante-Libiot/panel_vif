@@ -4,12 +4,16 @@ Sitio estático donde una municipalidad busca su comuna y ve cuántas mujeres se
 
 ## Regenerar los datos
 
+Requiere Python 3.10 o superior. Desde la raíz del repo:
+
 ```bash
+python -m venv .venv
+.venv\Scripts\activate            # en Windows (en macOS o Linux: source .venv/bin/activate)
 pip install -r pipeline/requirements.txt
-python -m pipeline.main --datos <ruta a la carpeta del proyecto>
+python -m pipeline.main --datos "<carpeta que contiene ENTREGA_3>"
 ```
 
-Escribe los JSON en `public/datos/` y termina con las verificaciones de `pipeline/verificar.py`. (Fase 1, pendiente.)
+Escribe los JSON en `public/datos/` y termina con la tabla de `pipeline/verificar.py`; si alguna verificación falla, se detiene con error. Las versiones están fijadas: con scikit-learn 1.6.1 las predicciones de 2025 son idénticas a `ENTREGA_3/resultados/predicciones_2025.csv`.
 
 ## Correr el sitio
 
