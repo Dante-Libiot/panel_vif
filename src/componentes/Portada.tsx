@@ -23,6 +23,9 @@ export function Portada({ children }: Props) {
             <NavLink to="/" end className={({ isActive }) => clase({ isActive: isActive || enFicha })}>
               Buscar comuna
             </NavLink>
+            <NavLink to="/resultados" className={clase}>
+              Resultados
+            </NavLink>
             <NavLink to="/como-funciona" className={clase}>
               Cómo funciona
             </NavLink>

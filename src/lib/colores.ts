@@ -9,6 +9,8 @@ export const COLOR = {
   bandaT2: '#E6E1E8',
   blanco: '#FFFFFF',
   fondo: '#F8F6F8',
+  naranja: '#E9822B',
+  naranjaTexto: '#A4520F',
 } as const;
 
 /**

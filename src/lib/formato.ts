@@ -47,6 +47,13 @@ export function porcentaje(proporcion: number): string {
   return `${entero(proporcion * 100)} %`;
 }
 
+/** Variación con signo y un decimal: 0,0923 → "+9,2 %", −0,05 → "−5,0 %". */
+export function porcentajeConSigno(proporcion: number, decimales = 1): string {
+  const texto = formateador(decimales).format(limpio(Math.abs(proporcion) * 100));
+  if (Number(texto.replace(/\./g, '').replace(',', '.')) === 0) return `0 %`;
+  return `${proporcion > 0 ? '+' : MENOS}${texto} %`;
+}
+
 /** Redondeo al entero más cercano, con las mitades hacia afuera como Intl. */
 export function redondear(x: number): number {
   const y = limpio(x);
