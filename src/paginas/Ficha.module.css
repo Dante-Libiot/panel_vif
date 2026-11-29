@@ -73,6 +73,18 @@
 
 .soloImpresion { display: none; }
 
+/* Pantallas medianas: el gráfico de la portada se achica junto al nombre; bajo 960 px va debajo de la cifra. */
+@media screen and (max-width: 1219px) {
+  .contenido { max-width: calc(100% - 38vw - 24px); }
+  .nombre { font-size: 56px; }
+  .serie { width: 38vw; right: var(--margen); }
+}
+@media screen and (max-width: 959px) {
+  .contenido { max-width: none; }
+  .serie { position: static; width: 100%; max-width: 560px; margin: 8px 0 24px; }
+  .mujeresColumnas { grid-template-columns: 1fr; gap: 34px; }
+}
+
 @media (max-width: 640px) {
   .contenido { max-width: none; }
   .nombre { font-size: 40px; }

@@ -39,6 +39,11 @@
   border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
 }
 
+@media screen and (max-width: 959px) {
+  .dosCol { grid-template-columns: 1fr; gap: 28px; }
+  .escalera { margin: 0; }
+}
+
 @media (max-width: 640px) {
   .contenido { padding: 22px 0 30px; }
   .titulo { font-size: 40px; }

@@ -67,6 +67,13 @@
   border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
 }
 
+/* Bajo 960 px todo va en una columna, para que los gráficos no queden apretados. */
+@media screen and (max-width: 959px) {
+  .datos { grid-template-columns: 1fr; gap: 30px; }
+  .dosCol, .dosColTexto, .medidores { grid-template-columns: 1fr; gap: 40px; }
+  .texto p { max-width: 60ch; }
+}
+
 @media (max-width: 640px) {
   .contenido { padding: 22px 0 30px; }
   .titulo { font-size: 40px; }

@@ -5,6 +5,14 @@
 .celdas > a.alta { background: var(--magenta); outline: 2px solid var(--blanco); outline-offset: -2px; }
 .mosaico p { font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 12px; }
 
+/* Entre 960 y 1219 px el mosaico se achica junto al texto; bajo 960 px va debajo del buscador. */
+@media screen and (max-width: 1219px) {
+  .mosaico { width: 34vw; right: var(--margen); top: 110px; }
+}
+@media screen and (max-width: 959px) {
+  .mosaico { position: static; width: 100%; max-width: 520px; margin: 0 0 30px; }
+}
+
 @media (max-width: 640px) {
   .mosaico { position: static; width: 100%; margin: 4px 0 22px; }
   .celdas { gap: 3px; }

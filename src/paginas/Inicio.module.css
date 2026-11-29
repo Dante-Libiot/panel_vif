@@ -43,6 +43,16 @@
   border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
 }
 
+/* Pantallas medianas: el texto deja libre el espacio del mosaico, y las columnas se apilan bajo 960 px. */
+@media screen and (max-width: 1219px) and (min-width: 960px) {
+  .contenido { max-width: calc(100% - 34vw - 24px); }
+}
+@media screen and (max-width: 959px) {
+  .contenido { max-width: none; }
+  .listaAlertas { grid-template-columns: 1fr 1fr; }
+  .dosCol { grid-template-columns: 1fr; gap: 28px; }
+}
+
 @media (max-width: 640px) {
   .contenido { padding-bottom: 10px; }
   .piePortada { gap: 26px; flex-wrap: wrap; }
