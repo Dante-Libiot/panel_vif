@@ -1,9 +1,13 @@
 .pie { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--gris); padding: 40px 0 34px; }
+.derecha { display: flex; gap: 24px; }
+.derecha a { color: inherit; padding: 12px 0; margin: -12px 0; }
 
 @media (max-width: 640px) {
   .pie { flex-direction: column; gap: 6px; }
+  .derecha { flex-direction: column-reverse; gap: 6px; }
 }
 
 @media print {
+  .derecha a { display: none; }
   .pie { padding: 10px 0 0; font-size: 10px; color: var(--carbon); }
 }

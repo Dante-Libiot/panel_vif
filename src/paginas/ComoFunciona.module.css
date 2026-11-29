@@ -1,0 +1,53 @@
+/* Cómo funciona: mockups/v5/como_funciona.html (estilo.css). */
+.contenido { padding: 31px 0 44px; }
+.titulo { font-size: 76px; line-height: 1; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; margin-top: 6px; }
+
+.nota { font-size: 15px; color: var(--gris); margin: -14px 0 22px; }
+.dosCol { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.dosCol .nota { margin-top: 0; }
+
+.tablaRotulos { display: grid; grid-template-columns: 170px 1fr; row-gap: 18px; column-gap: 28px; max-width: 980px; }
+.tablaRotulos > div { display: contents; }
+.tablaRotulos dt { color: var(--violeta); font-weight: 700; }
+.tablaRotulos dd { max-width: 70ch; }
+
+.escalera { border-collapse: separate; border-spacing: 4px; font-size: 14px; width: 100%; max-width: 624px; margin: -4px 0 0 auto; table-layout: fixed; }
+.escalera thead td { width: 110px; }
+.escalera thead th { text-align: center; color: var(--gris); font-weight: 400; }
+.escalera tbody th { text-align: left; font-weight: 400; white-space: nowrap; }
+.escalera tbody td { height: 30px; padding: 0; }
+.ent { background: var(--violeta-claro); }
+.val { background: var(--violeta); }
+.pru { background: var(--naranja); }
+
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.cifras b { display: block; font-size: 44px; font-weight: 700; color: var(--violeta); line-height: 1.05; }
+.cifras small { display: block; font-size: 14px; color: var(--violeta-medio); font-weight: 600; margin-top: 2px; }
+.cifras span { display: block; font-size: 15px; color: var(--gris); margin-top: 6px; }
+
+.vineta { list-style: none; max-width: 760px; }
+.vineta li { padding-left: 22px; position: relative; margin-bottom: 10px; }
+.vineta li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; background: var(--violeta); }
+
+.fuentes { list-style: none; }
+.fuentes li { margin-bottom: 6px; }
+.fuentes a { color: var(--violeta); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+
+.esqueleto { display: inline-block; width: 2.2em; height: 0.8em; background: var(--gris-claro); vertical-align: middle; }
+.boton {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 22px; margin-top: 16px;
+  border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .contenido { padding: 22px 0 30px; }
+  .titulo { font-size: 40px; }
+  .dosCol { grid-template-columns: 1fr; gap: 28px; }
+  .tablaRotulos { grid-template-columns: 1fr; row-gap: 4px; }
+  .tablaRotulos dd { margin-bottom: 14px; }
+  .escalera { font-size: 12px; margin: 0; }
+  .escalera thead td { width: 82px; }
+  .cifras { grid-template-columns: 1fr 1fr; row-gap: 24px; gap: 10px; }
+  .cifras b { font-size: 32px; }
+  .cifras span { font-size: 13px; }
+}

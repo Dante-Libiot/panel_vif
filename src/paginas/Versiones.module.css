@@ -1,0 +1,26 @@
+/* Página /versiones (06_versiones.md §5), con el estilo del resto del sitio. */
+.contenido { padding: 31px 0 44px; }
+.titulo { font-size: 76px; line-height: 1; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; margin-top: 6px; }
+
+.lista { list-style: none; }
+.lista li { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--gris-claro); }
+.lista li:first-child { padding-top: 0; }
+.lista img { width: 240px; height: 150px; object-fit: cover; object-position: top; border: 1px solid var(--gris-claro); background: var(--blanco); }
+.lista h2 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+.lista h2 span { font-size: 15px; font-weight: 500; color: var(--gris); margin-left: 10px; }
+.aprobo { font-size: 15px; color: var(--gris); }
+.qr { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--magenta); margin-top: 4px; }
+.lista a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--violeta); }
+
+.esqueleto { height: 150px; background: var(--gris-claro); }
+.boton {
+  display: inline-flex; align-items: center; height: 46px; padding: 0 22px; margin-top: 16px;
+  border: 0; background: var(--violeta); color: var(--blanco); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .contenido { padding: 22px 0 30px; }
+  .titulo { font-size: 40px; }
+  .lista li { grid-template-columns: 1fr; gap: 12px; }
+  .lista img { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+}
