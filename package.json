@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "archivar": "node scripts/archivar.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -15,6 +16,7 @@
     "react-router-dom": "6.30.6"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/react": "18.3.32",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.3.0",
