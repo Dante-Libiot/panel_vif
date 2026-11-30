@@ -7,8 +7,10 @@
   font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   position: relative;
 }
-.marca { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
-.marca img { width: 34px; height: auto; }
+.marca { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
+/* El SVG del logo trae aire alrededor de las casas: a 40 px las casas miden unos 31 px. */
+.marca img { width: 40px; height: 40px; margin-left: -5px; }
+.logoImpresion { display: none; }
 .nav { display: flex; }
 .nav a { text-decoration: none; margin-left: 32px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .nav a.activo { font-weight: 700; }
@@ -39,6 +41,7 @@
   .portada { background: none; color: var(--carbon); border-bottom: 1px solid var(--carbon); }
   .barra { padding-top: 0; }
   .nav { display: none; }
-  .marca img { filter: brightness(0); }
+  .logoPantalla { display: none; }
+  .logoImpresion { display: block; }
   .contenido { padding: 10px 0 0; }
 }

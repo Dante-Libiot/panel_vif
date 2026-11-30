@@ -1,7 +1,10 @@
-.pie { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--gris); padding: 40px 0 34px; }
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 13px; color: var(--gris); padding: 40px 0 34px; }
+.firma { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.firma img { width: 28px; height: 28px; }
 
 @media (max-width: 640px) {
-  .pie { flex-direction: column; gap: 6px; }
+  .pie { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .firma { margin-left: -4px; }
 }
 
 @media print {

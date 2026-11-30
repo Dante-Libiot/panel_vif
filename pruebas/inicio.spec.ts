@@ -132,3 +132,14 @@ test('la página no encontrada tiene el buscador', async ({ page }) => {
   await page.getByRole('combobox').press('Enter');
   await expect(page.locator('h1')).toHaveText('Zapallar');
 });
+
+test('el logo nuevo está en el encabezado, el pie y el favicon, y el viejo ya no', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('header a').first().locator('img').first()).toHaveAttribute('src', '/logo_vif_fondo_violeta.svg');
+  await expect(page.locator('footer img')).toHaveAttribute('src', '/logo_vif.svg');
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/logo_vif.svg');
+  for (const archivo of ['logo_vif.svg', 'logo_vif.png', 'logo_vif_fondo_violeta.svg', 'logo_vif_2a1.png']) {
+    expect((await request.get(`/${archivo}`)).status()).toBe(200);
+  }
+  expect(await page.locator('img[src*="logo_blanco"], img[src$="/logo.svg"]').count()).toBe(0);
+});

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink, useMatch } from 'react-router-dom';
-import logoBlanco from './logo_blanco.svg';
 import css from './Portada.module.css';
 
 type Props = {
@@ -16,7 +15,9 @@ export function Portada({ children }: Props) {
       <div className="ancho">
         <div className={css.barra}>
           <Link to="/" className={css.marca}>
-            <img src={logoBlanco} alt="" width={34} height={27} />
+            {/* Casas en blanco sobre la portada violeta; al imprimir, la versión para fondo claro. */}
+            <img className={css.logoPantalla} src={`${import.meta.env.BASE_URL}logo_vif_fondo_violeta.svg`} alt="" width={40} height={40} />
+            <img className={css.logoImpresion} src={`${import.meta.env.BASE_URL}logo_vif.svg`} alt="" width={40} height={40} />
             Pronóstico comunal de VIF
           </Link>
           <nav className={css.nav} aria-label="Principal">

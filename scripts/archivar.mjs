@@ -1,7 +1,7 @@
 // Archiva una versión aprobada en public/versiones/vN (ver 06_versiones.md §3).
 // Uso: npm run archivar -- v3 "Ficha de comuna con gráfico y alerta" "Edicson"
 import { execFileSync, execSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -32,8 +32,9 @@ execSync(`npx vite build --base=${base} --mode archivar --outDir public/versione
   stdio: 'inherit',
 });
 
-// 3. Datos, fuentes y logo de ese día.
-for (const ruta of ['datos', 'fuentes', 'logo.svg']) {
+// 3. Datos, fuentes y logos de ese día (logo_vif*.svg y .png).
+const logos = readdirSync(join(raiz, 'public')).filter((nombre) => nombre.startsWith('logo_vif'));
+for (const ruta of ['datos', 'fuentes', ...logos]) {
   const origen = join(raiz, 'public', ruta);
   if (existsSync(origen)) cpSync(origen, join(destino, ruta), { recursive: true });
 }
