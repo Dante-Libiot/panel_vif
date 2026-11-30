@@ -12,5 +12,12 @@
     "cambio": "Ficha por comuna con gráfico, alerta y línea de comparación, inicio, resultados, edades y cómo funciona",
     "aprobo": "Dante",
     "commit": "88b83ca"
+  },
+  {
+    "version": "v3",
+    "fecha": "2026-11-30",
+    "cambio": "Logo nuevo de casas y sin la página de Versiones",
+    "aprobo": "Dante",
+    "commit": "ad928a6"
   }
 ]
