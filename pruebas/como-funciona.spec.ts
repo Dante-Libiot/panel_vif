@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
-// Cómo funciona (Fase 4) y /versiones.
+// Cómo funciona (Fase 4) y versiones archivadas.
 
 const leer = <T>(ruta: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '..', 'public', ruta), 'utf8')) as T;
 type Resumen = {
@@ -55,19 +55,11 @@ test('"qué significa" en una ficha con aumento alto lleva a Cómo funciona', as
   await expect(page.locator('h1')).toHaveText('Cómo funciona');
 });
 
-test('/versiones lista las versiones archivadas, de la más nueva a la más antigua', async ({ page }) => {
-  const versiones = leer<{ version: string; cambio: string; aprobo: string }[]>('versiones/versiones.json');
+test('el sitio ya no muestra la página de versiones, pero las archivadas siguen abriendo', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Versiones' }).click();
-  await expect(page).toHaveURL(/\/versiones$/);
-  const filas = page.locator('main ol li');
-  await expect(filas).toHaveCount(versiones.length);
-  const ultima = versiones.at(-1);
-  await expect(filas.first()).toContainText(ultima?.cambio ?? '?');
-  await expect(filas.first()).toContainText(`Aprobó: ${ultima?.aprobo}`);
-  await expect(filas.first()).toContainText('Es la que abre el QR');
-  await expect(page.getByText('Es la que abre el QR')).toHaveCount(1);
-  await expect(filas.first().getByRole('link', { name: 'Abrir esta versión' })).toHaveAttribute('href', `/versiones/${ultima?.version}/`);
+  await expect(page.getByRole('link', { name: 'Versiones' })).toHaveCount(0);
+  await page.goto('/versiones');
+  await expect(page.locator('h1')).toContainText('No encontramos esa página');
 });
 
 test('una versión archivada abre con sus propios archivos', async ({ page }) => {

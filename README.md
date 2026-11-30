@@ -34,7 +34,7 @@ La primera vez que se corren las pruebas de pantallas hay que instalar el navega
 
 - Producción (la URL del QR) solo recibe versiones aprobadas por el grupo.
 - Desde esta carpeta: `npx vercel` crea una vista previa y `npx vercel --prod` publica en producción.
-- Cada versión aprobada se archiva en `public/versiones/vN/` y queda visible en `/versiones`. Ver `VERSIONES.md`.
+- Cada versión aprobada se archiva en `public/versiones/vN/` y se abre en `/versiones/vN/`. Desde el 2026-11-30 el sitio no muestra la página `/versiones` (ver DECISIONES.md); el registro está en `VERSIONES.md`.
 - Para archivar, con el árbol de git limpio en `main`: `npm run archivar -- v3 "Qué cambió" "Quién aprobó"`. Construye la versión con `vite build --base=/versiones/vN/ --mode archivar` (ese modo no copia `public/`), copia datos, fuentes y logo, toma las capturas, actualiza `versiones.json` y `VERSIONES.md`, hace el commit "Archiva vN" y crea el tag `vN`.
 
 ## De dónde salen los datos
