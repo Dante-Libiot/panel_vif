@@ -19,5 +19,12 @@
     "cambio": "Logo nuevo de casas y sin la página de Versiones",
     "aprobo": "Dante",
     "commit": "ad928a6"
+  },
+  {
+    "version": "v4",
+    "fecha": "2026-12-01",
+    "cambio": "Arregla el enlace de la fuente CEAD",
+    "aprobo": "Dante",
+    "commit": "dabab4c"
   }
 ]
