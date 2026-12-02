@@ -36,7 +36,7 @@ test('cada cifra de Cómo funciona coincide con resumen.json', async ({ page }) 
     'background-color',
     'rgb(233, 130, 43)',
   );
-  await expect(page.getByRole('link', { name: /CEAD/ })).toHaveAttribute('href', 'https://cead.spd.gov.cl/estadisticas-delictuales/?r=1');
+  await expect(page.getByRole('link', { name: /CEAD/ })).toHaveAttribute('href', 'https://cead.minsegpublica.gob.cl/estadisticas-delictuales/');
   await expect(page.getByRole('link', { name: /INE/ })).toHaveAttribute('href', /ine\.gob\.cl/);
   await page.screenshot({ path: 'pruebas/capturas/como_funciona_1440.png', fullPage: true });
 });

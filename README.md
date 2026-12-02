@@ -41,5 +41,5 @@ La primera vez que se corren las pruebas de pantallas hay que instalar el navega
 
 Registros de víctimas de VIF por comuna y trimestre del CEAD (Subsecretaría de Prevención del Delito) y proyecciones de población del INE. El modelo es un random forest (conjunto B) entrenado con 2020 a 2025; el sitio no calcula nada, solo muestra los JSON del pipeline.
 
-- https://cead.spd.gov.cl/estadisticas-delictuales/?r=1
+- https://cead.minsegpublica.gob.cl/estadisticas-delictuales/
 - https://www.ine.gob.cl/estadisticas-por-tema/demografia-y-poblacion/estimaciones-y-proyecciones-de-poblacion

@@ -139,7 +139,7 @@ export function ComoFunciona() {
         <h2>Fuentes</h2>
         <ul className={css.fuentes}>
           <li>
-            <a href="https://cead.spd.gov.cl/estadisticas-delictuales/?r=1">
+            <a href="https://cead.minsegpublica.gob.cl/estadisticas-delictuales/">
               CEAD, estadísticas delictuales de la Subsecretaría de Prevención del Delito
             </a>
           </li>
